@@ -34,7 +34,7 @@ from pydantic import (
 
 
 metamodel_version = "1.11.0"
-version = "2.1.0"
+version = "2.2.0"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -70,7 +70,8 @@ class LinkMLMeta(RootModel):
         return key in self.root
 
 
-linkml_meta = LinkMLMeta({'default_prefix': 'https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm.schema.yaml/',
+linkml_meta = LinkMLMeta({'annotations': {'rd_cdm_date': {'tag': 'rd_cdm_date', 'value': '2026-12-08'}},
+     'default_prefix': 'https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm.schema.yaml/',
      'id': 'https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm.schema.yaml',
      'imports': ['linkml:types'],
      'license': 'CC0',
@@ -81,7 +82,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'https://github.com/BIH-CEI/rd-cdm/l
                             'prefix_reference': 'https://github.com/BIH-CEI/rd-cdm/'},
                   'xsd': {'prefix_prefix': 'xsd',
                           'prefix_reference': 'http://www.w3.org/2001/XMLSchema#'}},
-     'source_file': '/var/folders/dw/90nzwf496hz_c9v0gprb4_s40000gn/T/tmpy6w9czgd.yaml',
+     'source_file': '/Users/adamgraefe/Documents/git/rd-cdm/src/rd_cdm/schema/rd_cdm.yaml',
      'title': 'ontology-based rare disease common data model (RD-CDM) harmonising '
               'international registries, FHIR, and Phenopackets'} )
 

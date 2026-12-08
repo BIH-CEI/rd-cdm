@@ -1,5 +1,36 @@
 # Changelog
 
+## v2.2.0 (2026-12-08)
+
+### Added
+
+- **Data elements 6.4.14 Family Member Father, 6.4.15 Family Member Mother and
+  6.4.16 Family Member Affected Status** (`GA4GH:pedigree.person.paternal_id`,
+  `GA4GH:pedigree.person.maternal_id`, `GA4GH:pedigree.person.affected_status`).
+  Father and mother are given as the pseudonym (6.4.1) of another member of
+  the same family. Together with 6.4.0 and 6.4.1 they are what a Phenopacket
+  `Family.pedigree` needs, so a family of any structure can be exported.
+- **Affected Status Value Set v2.2.0** (`MISSING`, `UNAFFECTED`, `AFFECTED`),
+  the values of the Phenopacket `Pedigree.Person.AffectedStatus`.
+
+### Changed
+
+- Code system versions synchronised with BioPortal (SNOMED CT, LOINC, HPO, NCIT,
+  NCBITaxon, UO, ECO, ICD-10-CM, Mondo, OMIM).
+
+### Fixed
+
+- **Data model reference pages collided on case-insensitive file systems.** The
+  class `ValueSet` and the slot `valueSet` were written to file names that
+  differ only by case, so a checkout on macOS or Windows kept one of the two
+  and the committed pages could not match what CI generates. `rd-cdm-docs` now
+  writes classes, slots and enums of the container schema to separate folders
+  under `docs/datamodel/`. The element reference under `docs/reference/` is
+  unchanged.
+- **The ontology drift pull request committed its own reports**
+  (`sync-report.txt`, `drift-report.txt`, `pr-body.md`) to the repository root.
+  It now carries only changes under `src/rd_cdm`.
+
 ## v2.1.0 (2026-08-08)
 
 ### Added

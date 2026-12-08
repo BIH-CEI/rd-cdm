@@ -2,8 +2,8 @@
 # Schema: /Users/adamgraefe/Documents/git/rd-cdm/src/rd_cdm/schema/rd_cdm.yaml
 # Do not edit manually — re-run gen_pydantic.py to regenerate.
 
-# Auto generated from tmpy6w9czgd.yaml by pythongen.py version: 0.0.1
-# Generation date: 2026-08-09T16:44:27
+# Auto generated from rd_cdm.yaml by pythongen.py version: 0.0.1
+# Generation date: 2026-12-08T17:35:33
 # Schema: rd-cdm
 #
 # id: https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm.schema.yaml
@@ -64,7 +64,7 @@ from linkml_runtime.linkml_model.types import Curie, Date, String, Uri
 from linkml_runtime.utils.metamodelcore import Curie, URI, XSDDate
 
 metamodel_version = "1.11.0"
-version = "2.1.0"
+version = "2.2.0"
 
 # Namespaces
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')

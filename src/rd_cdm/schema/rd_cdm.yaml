@@ -2,12 +2,12 @@ id: https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm.schema.yaml
 name: rd-cdm
 title: ontology-based rare disease common data model (RD-CDM) harmonising 
        international registries, FHIR, and Phenopackets
-version: 2.1.0
+version: 2.2.0
 annotations:
   # The model's release date. It lives in an annotation rather than a top-level
   # `date:` key because `date` is not a slot on the LinkML SchemaDefinition -
   # it made `linkml validate` and `gen-doc` fail to load the schema at all.
-  rd_cdm_date: "2026-08-08"
+  rd_cdm_date: "2026-12-08"
 license: CC0
 prefixes:
   rdcdm:       https://github.com/BIH-CEI/rd-cdm/

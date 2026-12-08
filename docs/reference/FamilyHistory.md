@@ -90,6 +90,39 @@ URI: [rdcdm:FamilyHistory](https://github.com/BIH-CEI/rd-cdm/FamilyHistory)
     
 
         
+      FamilyHistory : 6.4.14_Family_Member_Father
+        
+          
+    
+        
+        
+        FamilyHistory --> "0..1" String : 6.4.14_Family_Member_Father
+        click String href "../http://www.w3.org/2001/XMLSchema#string/"
+    
+
+        
+      FamilyHistory : 6.4.15_Family_Member_Mother
+        
+          
+    
+        
+        
+        FamilyHistory --> "0..1" String : 6.4.15_Family_Member_Mother
+        click String href "../http://www.w3.org/2001/XMLSchema#string/"
+    
+
+        
+      FamilyHistory : 6.4.16_Family_Member_Affected_Status
+        
+          
+    
+        
+        
+        FamilyHistory --> "0..1" AffectedStatusValueSet : 6.4.16_Family_Member_Affected_Status
+        click AffectedStatusValueSet href "../AffectedStatusValueSet/"
+    
+
+        
       FamilyHistory : 6.4.2_Propositus_a
         
           
@@ -204,6 +237,9 @@ URI: [rdcdm:FamilyHistory](https://github.com/BIH-CEI/rd-cdm/FamilyHistory)
 | [6.4.11_Family_Member_Cause_of_Death](6.4.11_Family_Member_Cause_of_Death.md) | 0..1 <br/> [xsd:string](http://www.w3.org/2001/XMLSchema#string) | Records the cause of death of the selected deceasedfamily member | direct |
 | [6.4.12_Family_Member_Deceased_Age](6.4.12_Family_Member_Deceased_Age.md) | 0..1 <br/> [xsd:string](http://www.w3.org/2001/XMLSchema#string) | Records the age at which the selected family member died | direct |
 | [6.4.13_Family_Member_Disease](6.4.13_Family_Member_Disease.md) | 0..1 <br/> [xsd:string](http://www.w3.org/2001/XMLSchema#string) | Indicates whether the selected family member is affected by the same rare dis... | direct |
+| [6.4.14_Family_Member_Father](6.4.14_Family_Member_Father.md) | 0..1 <br/> [xsd:string](http://www.w3.org/2001/XMLSchema#string) | The pseudonym (6 | direct |
+| [6.4.15_Family_Member_Mother](6.4.15_Family_Member_Mother.md) | 0..1 <br/> [xsd:string](http://www.w3.org/2001/XMLSchema#string) | The pseudonym (6 | direct |
+| [6.4.16_Family_Member_Affected_Status](6.4.16_Family_Member_Affected_Status.md) | 0..1 <br/> [AffectedStatusValueSet](AffectedStatusValueSet.md) | Whether the family member is affected by the rare disease of the individual, ... | direct |
 
 
 
@@ -271,6 +307,9 @@ slots:
 - 6.4.11 Family Member Cause of Death
 - 6.4.12 Family Member Deceased Age
 - 6.4.13 Family Member Disease
+- 6.4.14 Family Member Father
+- 6.4.15 Family Member Mother
+- 6.4.16 Family Member Affected Status
 
 ```
 </details>
@@ -778,6 +817,98 @@ attributes:
     domain_of:
     - FamilyHistory
     range: string
+  6.4.14 Family Member Father:
+    name: 6.4.14 Family Member Father
+    annotations:
+      ordinal:
+        tag: ordinal
+        value: 6.4.14
+      section:
+        tag: section
+        value: 6.4 Family History
+      data_type:
+        tag: data_type
+        value: Identifier
+      phenopacket_element:
+        tag: phenopacket_element
+        value: Family.Pedigree.Person.paternal_id
+      phenopacket_datatype:
+        tag: phenopacket_datatype
+        value: string
+    description: The pseudonym (6.4.1) of the father of the family member, if he is
+      recorded as a member of the same family. Together with 6.4.15 it defines the
+      structure of the pedigree.
+    title: 6.4.14 Family Member Father
+    from_schema: https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm_profile.yaml
+    rank: 1000
+    slot_uri: GA4GH:pedigree.person.paternal_id
+    alias: 6.4.14_Family_Member_Father
+    owner: FamilyHistory
+    domain_of:
+    - FamilyHistory
+    range: string
+  6.4.15 Family Member Mother:
+    name: 6.4.15 Family Member Mother
+    annotations:
+      ordinal:
+        tag: ordinal
+        value: 6.4.15
+      section:
+        tag: section
+        value: 6.4 Family History
+      data_type:
+        tag: data_type
+        value: Identifier
+      phenopacket_element:
+        tag: phenopacket_element
+        value: Family.Pedigree.Person.maternal_id
+      phenopacket_datatype:
+        tag: phenopacket_datatype
+        value: string
+    description: The pseudonym (6.4.1) of the mother of the family member, if she
+      is recorded as a member of the same family. Together with 6.4.14 it defines
+      the structure of the pedigree.
+    title: 6.4.15 Family Member Mother
+    from_schema: https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm_profile.yaml
+    rank: 1000
+    slot_uri: GA4GH:pedigree.person.maternal_id
+    alias: 6.4.15_Family_Member_Mother
+    owner: FamilyHistory
+    domain_of:
+    - FamilyHistory
+    range: string
+  6.4.16 Family Member Affected Status:
+    name: 6.4.16 Family Member Affected Status
+    annotations:
+      ordinal:
+        tag: ordinal
+        value: 6.4.16
+      section:
+        tag: section
+        value: 6.4 Family History
+      data_type:
+        tag: data_type
+        value: Code
+      data_specification:
+        tag: data_specification
+        value: VSe, VSc
+      phenopacket_element:
+        tag: phenopacket_element
+        value: Family.Pedigree.Person.affected_status
+      phenopacket_datatype:
+        tag: phenopacket_datatype
+        value: AffectedStatus
+    description: Whether the family member is affected by the rare disease of the
+      individual, as required for a pedigree.
+    title: 6.4.16 Family Member Affected Status
+    from_schema: https://github.com/BIH-CEI/rd-cdm/linkml/rd_cdm_profile.yaml
+    rank: 1000
+    slot_uri: GA4GH:pedigree.person.affected_status
+    alias: 6.4.16_Family_Member_Affected_Status
+    owner: FamilyHistory
+    domain_of:
+    - FamilyHistory
+    range: AffectedStatusValueSet
 
 ```
 </details></div>

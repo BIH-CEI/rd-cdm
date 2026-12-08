@@ -54,29 +54,36 @@ For the container schema these are instances of, see the
 """
 
 
-def _render(schema: Path, directory: Path, header: str) -> int:
+def _render(schema: Path, directory: Path, header: str, by_type: bool = False) -> int:
     """Run stock gen-doc over one schema and prepend provenance to its index."""
     if directory.exists():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
 
-    subprocess.run(
-        [
-            "gen-doc",
-            str(schema),
-            "--directory",
-            str(directory),
-            # Without this, gen-doc documents every LinkML builtin type -
-            # String, Boolean, Jsonpointer, Sparqlpath and 15 others, of which
-            # the schema uses four. Nineteen pages of metamodel boilerplate
-            # carrying nothing about the RD-CDM.
-            "--no-mergeimports",
-        ],
-        check=True,
-    )
+    command = [
+        "gen-doc",
+        str(schema),
+        "--directory",
+        str(directory),
+        # Without this, gen-doc documents every LinkML builtin type -
+        # String, Boolean, Jsonpointer, Sparqlpath and 15 others, of which
+        # the schema uses four. Nineteen pages of metamodel boilerplate
+        # carrying nothing about the RD-CDM.
+        "--no-mergeimports",
+    ]
+    if by_type:
+        # The container has a class ValueSet and a slot valueSet. In one
+        # folder their pages differ only by case, so a case-insensitive file
+        # system keeps one of them and the committed docs never match CI.
+        command.append("--subfolder-type-separation")
+    subprocess.run(command, check=True)
 
     for name in ORPHAN_PAGES:
         (directory / name).unlink(missing_ok=True)
+        (directory / "schemas" / name).unlink(missing_ok=True)
+    schemas = directory / "schemas"
+    if schemas.is_dir() and not any(schemas.iterdir()):
+        schemas.rmdir()
 
     index = directory / "index.md"
     if index.exists():
@@ -86,7 +93,7 @@ def _render(schema: Path, directory: Path, header: str) -> int:
             encoding="utf-8",
         )
 
-    return len(list(directory.glob("*.md")))
+    return len(list(directory.rglob("*.md")))
 
 
 def main() -> None:
@@ -107,7 +114,7 @@ def main() -> None:
             "  poetry install -E dev"
         )
 
-    n_model = _render(schema, OUTPUT_DIR, INDEX_HEADER)
+    n_model = _render(schema, OUTPUT_DIR, INDEX_HEADER, by_type=True)
     print(f"Wrote {n_model} page(s) to {OUTPUT_DIR}")
 
     n_ref = _render(profile, REFERENCE_DIR, REFERENCE_HEADER)

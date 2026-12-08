@@ -104,3 +104,5 @@ jobs:
           commit-message: "chore(ontology): sync code system versions with BioPortal"
           labels: ontology, automated
           delete-branch: false
+          add-paths: |
+            src/rd_cdm

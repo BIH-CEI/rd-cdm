@@ -1,5 +1,5 @@
-rd_cdm_version: 2.1.0
-rd_cdm_date: '2026-08-08'
+rd_cdm_version: 2.2.0
+rd_cdm_date: '2026-12-08'
 code_systems:
 # Codesystems that encode elements and value set items
 - id: SNOMEDCT
@@ -1330,6 +1330,60 @@ data_elements:
   recommendedDataSpec_phenopackets: Family.relatives
   description: Indicates whether the selected family member is affected by the 
     same rare disease as the individual.
+- ordinal: 6.4.14
+  section: 6.4 Family History
+  elementName: Family Member Father
+  elementCode:
+    system: GA4GH
+    code: 'pedigree.person.paternal_id'
+  elementCodeSystem: GA4GH
+  dataType: Identifier
+  dataSpecification:
+  - n/a
+  valueSet: n/a
+  fhirExpression_v4_0_1: n/a
+  recommendedDataSpec_fhir: n/a
+  phenopacketSchemaElement_v2_0: Family.Pedigree.Person.paternal_id
+  recommendedDataSpec_phenopackets: string
+  description: The pseudonym (6.4.1) of the father of the family member, if he 
+    is recorded as a member of the same family. Together with 6.4.15 it defines 
+    the structure of the pedigree.
+- ordinal: 6.4.15
+  section: 6.4 Family History
+  elementName: Family Member Mother
+  elementCode:
+    system: GA4GH
+    code: 'pedigree.person.maternal_id'
+  elementCodeSystem: GA4GH
+  dataType: Identifier
+  dataSpecification:
+  - n/a
+  valueSet: n/a
+  fhirExpression_v4_0_1: n/a
+  recommendedDataSpec_fhir: n/a
+  phenopacketSchemaElement_v2_0: Family.Pedigree.Person.maternal_id
+  recommendedDataSpec_phenopackets: string
+  description: The pseudonym (6.4.1) of the mother of the family member, if she 
+    is recorded as a member of the same family. Together with 6.4.14 it defines 
+    the structure of the pedigree.
+- ordinal: 6.4.16
+  section: 6.4 Family History
+  elementName: Family Member Affected Status
+  elementCode:
+    system: GA4GH
+    code: 'pedigree.person.affected_status'
+  elementCodeSystem: GA4GH
+  dataType: Code
+  dataSpecification:
+  - VSe
+  - VSc
+  valueSet: Affected Status Value Set v2.2.0
+  fhirExpression_v4_0_1: n/a
+  recommendedDataSpec_fhir: n/a
+  phenopacketSchemaElement_v2_0: Family.Pedigree.Person.affected_status
+  recommendedDataSpec_phenopackets: AffectedStatus
+  description: Whether the family member is affected by the rare disease of the 
+    individual, as required for a pedigree.
 - ordinal: '7.1'
   section: 7. Consent
   elementName: Consent Status
@@ -2320,3 +2374,15 @@ value_sets:
   - system: SNOMEDCT
     code: '261665006'
     label: Unknown
+- id: GA4GH:pedigree.person.affected_status
+  label: Affected Status Value Set v2.2.0
+  codes:
+  - system: GA4GH
+    code: 'MISSING'
+    label: It is not known whether the family member is affected
+  - system: GA4GH
+    code: 'UNAFFECTED'
+    label: The family member is not affected
+  - system: GA4GH
+    code: 'AFFECTED'
+    label: The family member is affected

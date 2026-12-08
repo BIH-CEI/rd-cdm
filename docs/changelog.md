@@ -12,7 +12,7 @@ This changelog provides a history of the changes to the RD-CDM.
 
 ---
 
-## v2.2.0 (unreleased)
+## v2.2.0 (2026-12-08)
 
 ### New Data Elements: Pedigree (6.4.14 to 6.4.16)
 

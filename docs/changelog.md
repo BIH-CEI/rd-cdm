@@ -12,6 +12,38 @@ This changelog provides a history of the changes to the RD-CDM.
 
 ---
 
+## v2.2.0 (unreleased)
+
+### New Data Elements: Pedigree (6.4.14 to 6.4.16)
+
+Three data elements have been added to section 6.4 Family History so that a
+family can be exported as a GA4GH Phenopacket `Family` with its pedigree:
+
+| Ordinal | Element | Code | Phenopacket Schema element |
+|---|---|---|---|
+| 6.4.14 | Family Member Father | `GA4GH:pedigree.person.paternal_id` | `Family.Pedigree.Person.paternal_id` |
+| 6.4.15 | Family Member Mother | `GA4GH:pedigree.person.maternal_id` | `Family.Pedigree.Person.maternal_id` |
+| 6.4.16 | Family Member Affected Status | `GA4GH:pedigree.person.affected_status` | `Family.Pedigree.Person.affected_status` |
+
+Father and mother are recorded as the pseudonym (6.4.1) of another member of
+the same family. The new **Affected Status Value Set v2.2.0** holds `MISSING`,
+`UNAFFECTED` and `AFFECTED`.
+
+### Code System Versions
+
+The code system versions follow the releases BioPortal currently publishes:
+SNOMED CT, LOINC, HPO, NCIT, NCBITaxon, UO, ECO, ICD-10-CM, Mondo and OMIM
+were updated. No element code or value set member changed with them.
+
+### Data Model Reference Pages
+
+The pages of the [Data Model Reference](datamodel/index.md) are now grouped
+into `classes/`, `slots/` and `enums/`. The class `ValueSet` and the slot
+`valueSet` previously shared one file name on case-insensitive file systems.
+The element reference is unchanged.
+
+---
+
 ## v2.1.0 (2026-08-08)
 
 ### New Data Element: Family Identifier (6.4.0)

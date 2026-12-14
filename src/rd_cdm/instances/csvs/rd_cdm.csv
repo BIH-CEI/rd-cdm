@@ -2,7 +2,7 @@ _section,codes,dataSpecification,dataType,description,elementCode,elementCodeSys
 _metadata,,,,,,,,,,,,,,2026-12-08,2.2.0,,,,,,
 code_systems,,,,,,,,,SNOMEDCT,,http://purl.bioontology.org/ontology/SNOMEDCT/,,,,,,,,Systematized Nomenclature of Medicine – Clinical Terms (SNOMED CT),,2026_09_01
 code_systems,,,,,,,,,LOINC,,http://loinc.org,,,,,,,,Logical Observation Identifiers Names and Codes (LOINC),,283
-code_systems,,,,,,,,,HP,,http://purl.obolibrary.org/obo/HP,,,,,,,,Human Phenotype Ontology (HPO),,2026-09-01
+code_systems,,,,,,,,,HP,,http://purl.obolibrary.org/obo/HP,,,,,,,,Human Phenotype Ontology (HPO),,2026-12-09
 code_systems,,,,,,,,,NCIT,,http://purl.obolibrary.org/obo/NCIT/,,,,,,,,NCI Thesaurus (NCIT) OBO Edition,,26.11e
 code_systems,,,,,,,,,HL7FHIR,,http://hl7.org/fhir/,,,,,,,,"Health Level Seven Fast Healthcare Interoperability Resources, Release 4",,v4.0.1
 code_systems,,,,,,,,,GA4GH,,https://ga4gh.github.io/phenopacket-v2/,,,,,,,,Global Alliance for Genomics and Health Phenopackets Schema,,v2.0

@@ -17,7 +17,7 @@
     {
       "id": "HP",
       "namespace_iri": "http://purl.obolibrary.org/obo/HP",
-      "version": "2026-09-01",
+      "version": "2026-12-09",
       "title": "Human Phenotype Ontology (HPO)"
     },
     {
